@@ -15,5 +15,18 @@
       "Edit(/arlas-commons/src/main/java/io/arlas/filter/**)",
       "Edit(/arlas-core/src/main/java/io/arlas/server/core/utils/ColumnFilterUtil.java)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/proteger-tests.sh"
+          }
+        ]
+      }
+    ]
   }
 }
