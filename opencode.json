@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "amazon-bedrock/eu.anthropic.claude-sonnet-5-5",
+  "permissions": [
+    { "action": "edit", "resource": "arlas-core/src/main/java/io/arlas/server/core/utils/ParamsParser.java", "effect": "ask" },
+    { "action": "edit", "resource": "arlas-core/src/main/java/io/arlas/server/core/utils/CheckParams.java", "effect": "ask" },
+    { "action": "edit", "resource": "arlas-core/src/main/java/io/arlas/server/core/impl/elastic/services/ElasticFluidSearch.java", "effect": "ask" },
+    { "action": "edit", "resource": "ogc-common/src/main/java/io/arlas/server/ogc/common/requestfilter/FilterToElastic.java", "effect": "ask" },
+    { "action": "edit", "resource": "arlas-commons/src/main/java/io/arlas/filter/*", "effect": "deny" },
+    { "action": "edit", "resource": "arlas-core/src/main/java/io/arlas/server/core/utils/ColumnFilterUtil.java", "effect": "deny" }
+  ]
+}
