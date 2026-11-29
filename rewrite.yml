@@ -1,0 +1,9 @@
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.arlas.formation.FormatsClientsSansJoda
+displayName: Joda-Time vers java.time, unité des formats clients
+preconditions:
+  - org.openrewrite.FindSourceFiles:
+      filePattern: "**/core/utils/{CheckParams,ParamsParser}.java"
+recipeList:
+  - org.openrewrite.java.joda.time.NoJodaTime
