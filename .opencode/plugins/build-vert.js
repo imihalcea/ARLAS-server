@@ -12,7 +12,7 @@ export default Plugin.define({
   id: "build-vert",
   async setup(ctx) {
     const relances = new Map()
-    // Appel asynchrone : le script dure de 30 à 45 s et ne doit pas bloquer Open Code.
+    // Appel asynchrone : le script dure jusqu'à 50 s et ne doit pas bloquer Open Code.
     const controler = () =>
       new Promise((fini) =>
         execFile(".claude/hooks/build-vert.sh", { cwd: ctx.location.directory, timeout: 600_000 },
