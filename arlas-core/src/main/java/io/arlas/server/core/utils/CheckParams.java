@@ -33,7 +33,6 @@ import io.arlas.server.core.model.enumerations.*;
 import io.arlas.server.core.model.request.*;
 import io.arlas.server.core.model.response.FieldType;
 import org.apache.commons.lang3.StringUtils;
-import org.joda.time.format.DateTimeFormat;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.Polygon;
 import org.slf4j.Logger;
@@ -42,6 +41,7 @@ import org.slf4j.LoggerFactory;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -177,7 +177,7 @@ public class CheckParams {
                 throw new NotAllowedException("'||' are not allowed for date formats");
             }
             try {
-                DateTimeFormat.forPattern(dateFormat);
+                DateTimeFormatter.ofPattern(dateFormat);
             } catch (IllegalArgumentException e) {
                 throw new InvalidParameterException("Invalid date format '" + dateFormat + "'. Reason : " + e.getMessage());
             }
