@@ -34,7 +34,6 @@ import io.arlas.server.core.model.response.FieldType;
 import io.dropwizard.jersey.params.IntParam;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.joda.time.format.DateTimeFormat;
 import org.locationtech.jts.algorithm.Orientation;
 import org.locationtech.jts.geom.*;
 import org.locationtech.jts.io.WKTReader;
@@ -43,7 +42,7 @@ import org.locationtech.jts.operation.valid.RepeatedPointTester;
 import org.locationtech.jts.operation.valid.TopologyValidationError;
 
 import java.io.IOException;
-import java.time.format.DateTimeParseException;
+import java.time.DateTimeException;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -529,9 +528,9 @@ public class ParamsParser {
                 }
                 try {
                     if (convertToMillis) {
-                        parsedDate = String.valueOf(DateTimeFormat.forPattern(dateFormat).withZoneUTC().parseDateTime(dateToParse).getMillis());
+                        parsedDate = String.valueOf(JodaPatternTranslator.parseMillis(dateFormat, dateToParse));
                     }
-                } catch (DateTimeParseException | IllegalArgumentException e) {
+                } catch (DateTimeException | IllegalArgumentException e) {
                     throw new InvalidParameterException(dateValue + " doesn't match the date format '" + dateFormat + "'. Reason : " + e.getMessage());
                 }
                 if (dateValue.contains("||")) {

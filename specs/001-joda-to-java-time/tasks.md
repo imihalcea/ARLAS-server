@@ -33,7 +33,7 @@ Zones (`docs/zones.md`, FR-005) : `TimestampTypeMapper` en zone verte ; `ParamsP
 **Purpose**: le traducteur de motifs partagé par `ParamsParser`, `CheckParams` et `TimestampTypeMapper`.
 
 - [ ] T003 [P] Écrire `TESTS/utils/JodaPatternTranslatorTest.java` : pour chaque lettre de `contracts/dateformat-letters.md`, un test du sens Joda-Time ; cas de référence `yyyy-MM-dd` sur `2026-01-05` donne `1767571200000`, `YYYY-MM-dd` sur `2024-12-30` donne `1735516800000`, `xxxx-'W'ww` sur `2026-W01` donne `1766966400000` ; motifs sans jour (`yyyy-MM`) avec défauts Joda-Time ; `yy` avec pivot 2000 ; rejet par `IllegalArgumentException` de `q`, `Q`, `u`, `n` ; couvrir aussi `Z`, `z`, `SSS`, `a`
-- [ ] T004 Créer `CORE/utils/JodaPatternTranslator.java` : traduit un motif Joda-Time en `DateTimeFormatter` UTC par `DateTimeFormatterBuilder` selon `contracts/dateformat-letters.md` (`Y` en `YEAR_OF_ERA`, `x` en `IsoFields.WEEK_BASED_YEAR`, `w` en `IsoFields.WEEK_OF_WEEK_BASED_YEAR`), défauts Joda-Time par `parseDefaulting` (année 1970, mois 1, jour 1, heures à 0, lundi pour un motif de semaine sans jour), années à deux chiffres par `appendValueReduced`, `IllegalArgumentException` pour toute lettre hors de l'ensemble Joda-Time (research.md, décisions 1 à 4)
+- [x] T004 Créer `CORE/utils/JodaPatternTranslator.java` : traduit un motif Joda-Time en `DateTimeFormatter` UTC par `DateTimeFormatterBuilder` selon `contracts/dateformat-letters.md` (`Y` en `YEAR_OF_ERA`, `x` en `IsoFields.WEEK_BASED_YEAR`, `w` en `IsoFields.WEEK_OF_WEEK_BASED_YEAR`), défauts Joda-Time par `parseDefaulting` (année 1970, mois 1, jour 1, heures à 0, lundi pour un motif de semaine sans jour), années à deux chiffres par `appendValueReduced`, `IllegalArgumentException` pour toute lettre hors de l'ensemble Joda-Time (research.md, décisions 1 à 4)
 - [ ] T005 Lancer la commande de test et vérifier que `JodaPatternTranslatorTest` passe ; tout écart avec la documentation consignée dans research.md est noté pour décision humaine
 
 **Checkpoint**: le traducteur est vert, les user stories peuvent commencer.
@@ -47,7 +47,7 @@ Zones (`docs/zones.md`, FR-005) : `TimestampTypeMapper` en zone verte ; `ParamsP
 **Independent Test**: lancer `ParseDateCaracterisationTest` et `CheckDateFormatCaracterisationTest` sans Elasticsearch, sans les modifier.
 
 - [ ] T006 [US1] Migrer `CORE/utils/CheckParams.java` : `checkDateFormat` construit le formateur par `JodaPatternTranslator` et convertit `IllegalArgumentException` en `InvalidParameterException` ; `null` ou vide reste accepté, `||` dans le format lève `NotAllowedException` (FR-001, spec « Comportement actuel »)
-- [ ] T007 [US1] Migrer `CORE/utils/ParamsParser.java` : `parseDate` utilise `JodaPatternTranslator`, convertit en millisecondes UTC, conserve l'opération de date après `||`, rend `now` tel quel, rejette `now-1d` et un horodatage en millisecondes quand un format est fourni, rejette trois parties séparées par `||`, attrape `DateTimeParseException` (research.md, décision 7) ; supprimer tous les imports `org.joda`
+- [x] T007 [US1] Migrer `CORE/utils/ParamsParser.java` : `parseDate` utilise `JodaPatternTranslator`, convertit en millisecondes UTC, conserve l'opération de date après `||`, rend `now` tel quel, rejette `now-1d` et un horodatage en millisecondes quand un format est fourni, rejette trois parties séparées par `||`, attrape `DateTimeParseException` (research.md, décision 7) ; supprimer tous les imports `org.joda`
 - [ ] T008 [US1] Lancer la commande de test : `ParseDateCaracterisationTest` et `CheckDateFormatCaracterisationTest` au vert sans modification de test ; tout test rouge est consigné et soumis à décision humaine (FR-004), jamais corrigé en silence
 - [ ] T009 [US1] Vérifier `grep -n "org.joda" CORE/utils/ParamsParser.java CORE/utils/CheckParams.java` : aucune occurrence (SC-002)
 
@@ -114,3 +114,10 @@ Zones (`docs/zones.md`, FR-005) : `TimestampTypeMapper` en zone verte ; `ParamsP
 
 - Un test de `caracterisation/` rouge signale un changement de comportement à trancher par un humain.
 - Commits petits, un par tâche ou groupe logique.
+
+---
+
+## Phase 6: Convergence
+
+- [ ] T022 Traiter la limite documentée de `JodaPatternTranslator` : un motif qui mêle les champs de semaine (`x`, `w`) aux champs du calendrier (`y`, `M`, `d`) est refusé alors que Joda-Time le lit ; soit le prendre en charge et le couvrir dans `TESTS/utils/JodaPatternTranslatorTest.java`, soit consigner dans `research.md` la décision humaine de l'abandonner (FR-003, FR-004, research.md décision 1) (partial)
+- [ ] T023 Justifier ou ramener à `DateTimeParseException` le `catch (DateTimeException | IllegalArgumentException)` de `ParamsParser.parseDate`, plus large que le `DateTimeParseException` prévu par T007 ; consigner le choix dans `research.md` (research.md, décision 7) (unrequested)
