@@ -177,7 +177,7 @@ public class CheckParams {
                 throw new NotAllowedException("'||' are not allowed for date formats");
             }
             try {
-                DateTimeFormatter.ofPattern(dateFormat);
+                JodaPatternTranslator.toFormatter(dateFormat);
             } catch (IllegalArgumentException e) {
                 throw new InvalidParameterException("Invalid date format '" + dateFormat + "'. Reason : " + e.getMessage());
             }
