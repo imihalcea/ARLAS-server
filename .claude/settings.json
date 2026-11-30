@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/arlas-core/src/main/java/io/arlas/server/core/utils/ParamsParser.java)",
+      "Write(/arlas-core/src/main/java/io/arlas/server/core/utils/ParamsParser.java)",
+      "Edit(/arlas-core/src/main/java/io/arlas/server/core/utils/CheckParams.java)",
+      "Write(/arlas-core/src/main/java/io/arlas/server/core/utils/CheckParams.java)",
+      "Edit(/arlas-core/src/main/java/io/arlas/server/core/impl/elastic/services/ElasticFluidSearch.java)",
+      "Write(/arlas-core/src/main/java/io/arlas/server/core/impl/elastic/services/ElasticFluidSearch.java)",
+      "Edit(/ogc-common/src/main/java/io/arlas/server/ogc/common/requestfilter/FilterToElastic.java)",
+      "Write(/ogc-common/src/main/java/io/arlas/server/ogc/common/requestfilter/FilterToElastic.java)"
+    ],
+    "deny": [
+      "Edit(/arlas-commons/src/main/java/io/arlas/filter/**)",
+      "Write(/arlas-commons/src/main/java/io/arlas/filter/**)",
+      "Edit(/arlas-core/src/main/java/io/arlas/server/core/utils/ColumnFilterUtil.java)",
+      "Write(/arlas-core/src/main/java/io/arlas/server/core/utils/ColumnFilterUtil.java)"
+    ]
+  }
+}
