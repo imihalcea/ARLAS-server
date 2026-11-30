@@ -14,7 +14,7 @@ ARLAS-server est une API REST Dropwizard (JDK 17, Maven 3) qui expose des collec
 
 `pom.xml` fixe `<skipTests>true</skipTests>` et Failsafe lie `skipITs` à cette propriété : `mvn test` et `mvn verify` n'exécutent rien par défaut. Passer `-DskipTests=false` pour les activer.
 
-Tous les tests vivent dans le module `arlas-tests` (`arlas-tests/src/test/java/io/arlas/server/tests/...`), ce sont des tests d'intégration `*IT` (Failsafe) qui exigent Elasticsearch.
+Tous les tests vivent dans le module `arlas-tests` (`arlas-tests/src/test/java/io/arlas/server/tests/...`), ce sont des tests d'intégration `*IT` (Failsafe) qui exigent Elasticsearch. Tout nouveau test se place dans `arlas-tests`, jamais dans un autre module.
 
 - Suite complète avec conteneurs Docker : `./scripts/ci/tests-integration.sh [--es=X.Y.Z]` (Elasticsearch 9.3.3 par défaut). Elle enchaîne `scripts/ci/tests-integration-stage.sh --stage=<REST|REST_WKT_GEOMETRIES|STAC|STAC_FILTER|WFS|CSW|DOC|AUTH>`.
 - Contre un Elasticsearch et un ARLAS déjà lancés : `export ARLAS_HOST=localhost ARLAS_PORT=9999 ARLAS_PREFIX=/arlas/ ARLAS_ELASTIC_NODES=localhost:9200` puis `mvn clean install -DskipTests=false`.
