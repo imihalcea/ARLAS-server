@@ -522,10 +522,7 @@ public class ParamsParser {
             if (!dateToParse.equals("now")) {
                 List<String> splitDate = Arrays.asList(dateValue.split("\\|\\|"));
                 if (dateValue.contains("||")) {
-                    if (splitDate.size() != 2) {
-                        throw new InvalidParameterException(INVALID_DATE_MATH_EXPRESSION);
-                    }
-                    dateToParse = splitDate.get(0);
+                    dateToParse = checkDateOperation(splitDate);
                 }
                 try {
                     if (convertToMillis) {
@@ -540,6 +537,14 @@ public class ParamsParser {
             }
         }
         return parsedDate;
+    }
+
+    // Valide la présence d'une seule opération après `||` et renvoie la partie date à analyser.
+    private static String checkDateOperation(List<String> splitDate) throws InvalidParameterException {
+        if (splitDate.size() != 2) {
+            throw new InvalidParameterException(INVALID_DATE_MATH_EXPRESSION);
+        }
+        return splitDate.get(0);
     }
 
     public static List<MultiValueFilter<String>> getStringMultiFilter(List<String> filters) {
